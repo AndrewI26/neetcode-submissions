@@ -1,0 +1,32 @@
+def is_match(freq_s, freq_t):
+    for char, freq in freq_t.items():
+        if freq_s.get(char, float("-inf")) < freq:
+            return False
+    return True
+
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        t_freq = {}
+        for char in t:
+            if char in t_freq:
+                t_freq[char] += 1
+            else:
+                t_freq[char] = 1
+        
+        l = 0
+        curr_freq = {}
+        shortest_match = ""
+        for end in range(len(s)):
+            curr_freq[s[end]] = curr_freq.get(s[end], 0) + 1
+
+
+            while is_match(curr_freq, t_freq) and l < end:
+                if len(shortest_match) == 0 or end - l + 1 < len(shortest_match):
+                    shortest_match = s[l:end+1] 
+
+                curr_freq[s[l]] -= 1
+                if curr_freq[s[l]] == 0:
+                    del curr_freq[s[l]]
+                l += 1
+
+        return shortest_match
